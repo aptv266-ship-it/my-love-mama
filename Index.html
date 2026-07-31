@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy National Girlfriend Day, မမ ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Fredoka+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body { background-color: #ffe6ea; font-family: 'Padauk', 'Nunito', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; position: relative; }
+
+        /* Floating Hearts Background */
+        .heart-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+        .heart { position: absolute; bottom: -20px; font-size: 20px; color: #ff4d6d; animation: floatUp 6s linear infinite; opacity: 0.7; }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-105vh) scale(1.2) rotate(360deg); opacity: 0; } }
+
+        /* Glowing Music Button */
+        .music-btn { position: fixed; top: 15px; right: 15px; background: #ffffff; border: 2px solid #ff8fa3; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; box-shadow: 0 0 15px rgba(255, 77, 109, 0.5); z-index: 1000; transition: all 0.3s ease; }
+        .music-btn.playing { animation: spin 3s linear infinite, pulseGlow 1.5s infinite ease-in-out; border-color: #ff4d6d; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 10px #ff4d6d; } 50% { box-shadow: 0 0 22px #ff8fa3; } }
+
+        /* Main Card Container */
+        .card-container { width: 90%; max-width: 380px; background: #ffffff; border: 3px dashed #ff8fa3; border-radius: 25px; padding: 25px 20px; box-shadow: 0 10px 30px rgba(255, 117, 143, 0.4); text-align: center; position: relative; z-index: 10; min-height: 540px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; overflow: hidden; animation: cardFloat 4s ease-in-out infinite; }
+        @keyframes cardFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+        .slide { display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; opacity: 0; transform: scale(0.9) translateY(20px); transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .slide.active { display: flex; opacity: 1; transform: scale(1) translateY(0); }
+
+        /* Intro Cat Kissing Box (HD Sharp Rendering) */
+        .img-box { width: 190px; height: 190px; border-radius: 20px; overflow: hidden; border: 4px solid #ffccd5; box-shadow: 0 8px 20px rgba(255, 143, 163, 0.3); margin-bottom: 20px; background-color: #fff0f3; display: flex; align-items: center; justify-content: center; position: relative; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; image-rendering: -webkit-optimize-contrast; filter: contrast(106%) brightness(102%); }
+        .img-box::before { content: "💐💗"; position: absolute; top: 5px; left: 5px; font-size: 16px; z-index: 5; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+        .img-box::after { content: "🌜💐"; position: absolute; bottom: 5px; right: 5px; font-size: 16px; z-index: 5; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+
+        /* Photo Frame with 💐 💗 🌜 Stickers & Clear Image Effects */
+        .photo-frame { width: 240px; height: 260px; border-radius: 18px; overflow: hidden; border: 4px solid #ffccd5; box-shadow: 0 8px 20px rgba(255, 143, 163, 0.35); margin-bottom: 15px; background-color: #fafafa; position: relative; display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease; }
+        .photo-frame:hover { transform: scale(1.03) rotate(1deg); }
+        
+        /* ဓာတ်ပုံများ ပိုမို ပြတ်သား ကြည်လင် စိုပြည်စေသည့် CSS Style */
+        .photo-frame img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            image-rendering: -webkit-optimize-contrast; 
+            filter: contrast(108%) brightness(103%) saturate(108%); 
+            transition: filter 0.3s ease; 
+        }
+        .photo-frame:hover img { 
+            filter: contrast(112%) brightness(105%) saturate(112%); 
+        }
+        
+        /* Frame Corner Stickers */
+        .photo-frame::before { content: "💐💗"; position: absolute; top: 6px; left: 6px; font-size: 18px; z-index: 5; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+        .photo-frame::after { content: "🌜💐"; position: absolute; bottom: 6px; right: 6px; font-size: 18px; z-index: 5; filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3)); }
+
+        .title-main { font-family: 'Fredoka One', cursive, 'Padauk'; color: #ff4d6d; font-size: 22px; line-height: 1.3; margin-bottom: 10px; text-shadow: 1px 1px 0px #fff, 2px 2px 0px #ffb3c1; }
+        .date-text { font-weight: bold; color: #555; font-size: 15px; margin-bottom: 15px; }
+        .click-hint { font-size: 14px; color: #333; font-weight: 600; margin-bottom: 20px; }
+        .text-content { font-size: 15px; color: #4a4a4a; line-height: 1.8; font-weight: 600; padding: 0 5px; margin-bottom: 15px; text-align: center; }
+
+        .btn-group { display: flex; gap: 10px; justify-content: center; width: 100%; }
+        .next-btn, .prev-btn { background-color: #ff8fa3; color: white; border: none; padding: 10px 20px; font-size: 14px; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 143, 163, 0.4); transition: all 0.2s ease; }
+        .next-btn:hover { background-color: #ff4d6d; transform: translateY(-2px) scale(1.05); }
+        .prev-btn { background-color: #c8b6ff; box-shadow: 0 4px 10px rgba(200, 182, 255, 0.4); }
+
+        /* Game Elements */
+        .game-wrapper { position: relative; width: 290px; height: 300px; }
+        #gameCanvas { background: #fff5f7; border: 2px solid #ffb3c1; border-radius: 15px; cursor: pointer; touch-action: none; }
+        .finger-guide { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); font-size: 28px; pointer-events: none; animation: moveFinger 1.8s infinite ease-in-out; z-index: 20; }
+        @keyframes moveFinger { 0% { transform: translateX(-50px) translateY(0); opacity: 0.9; } 50% { transform: translateX(30px) translateY(0); opacity: 0.9; } 100% { transform: translateX(-50px) translateY(0); opacity: 0.9; } }
+        .game-score { font-size: 15px; font-weight: bold; color: #ff4d6d; margin-bottom: 5px; }
+
+        /* Celebration Screen Overlay */
+        .celebration-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255, 230, 234, 0.98); z-index: 100; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        .celebration-title { font-family: 'Fredoka One', cursive, 'Padauk'; color: #ff4d6d; font-size: 28px; line-height: 1.4; margin-bottom: 15px; text-shadow: 2px 2px 0px #fff, 4px 4px 0px #ffb3c1; }
+        .celebration-sub { font-size: 16px; color: #4a4a4a; font-weight: 700; margin-bottom: 25px; }
+        .replay-btn { background-color: #ff4d6d; color: white; border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4); }
+    </style>
+</head>
+<body onclick="autoPlayOnFirstClick()">
+
+    <audio id="bgMusic1" loop preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=sweet-love-111663.mp3" type="audio/mpeg"></audio>
+    <audio id="bgMusic2" loop preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a2a122.mp3?filename=happy-acoustic-guitar-11000.mp3" type="audio/mpeg"></audio>
+
+    <div class="music-btn" id="musicBtn" onclick="toggleMusic(event)">🎵</div>
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <div class="card-container">
+        <!-- SLIDE 1 (ကြောင်လေးနှစ်ကောင် နမ်းနေသည့် GIF) -->
+        <div class="slide active" id="slide1">
+            <div class="img-box"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZidTNtNWYxcnV4NWdpZXZpdTBzcWtwZmd5NXY2dm44NG82eXBpOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Cats Kissing"></div>
+            <h1 class="title-main">HAPPY NATIONAL<br>GIRLFRIEND DAY</h1>
+            <p class="date-text">(1 August 2026)</p>
+            <p class="click-hint">Click the next button!! (⁠⊃⁠｡⁠o⁠́⁠)⁠⊃❤️</p>
+            <div class="btn-group"><button class="next-btn" onclick="nextSlide(2)">Next!!! ~w~</button></div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide" id="slide2">
+            <div class="photo-frame"><img src="https://i.ibb.co/cckGzK6C/1785505542707.jpg" alt="မမ ပုံ ၁"></div>
+            <p class="text-content">မမနဲ့ မောင် စည်းခြားပြီး အဝေးမှာ ရှိနေကြသော်လည်း... မောင့်ရဲ့ အချစ်တွေကတော့ မမဆီမှာ အမြဲတမ်း ပြည့်နက်နေဆဲပါ။ အကွာအဝေးဆိုတာ မောင့်အချစ်တွေကို ဘယ်တော့မှ လျော့ပါးမသွားစေပါဘူး မမရယ်... အရမ်းချစ်တယ်နော် ❤️</p>
+            <div class="btn-group"><button class="prev-btn" onclick="nextSlide(1)">Back</button><button class="next-btn" onclick="nextSlide(3)">Next ➔</button></div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide" id="slide3">
+            <div class="photo-frame"><img src="https://i.ibb.co/n8Q0xKBy/1000010322.jpg" alt="မမ ပုံ ၂"></div>
+            <p class="text-content">ဒီနေ့လို National Girlfriend Day မှာ သူများတွေလို တန်ဖိုးကြီး လက်ဆောင်တွေ မဝယ်ပေးနိုင်ပေမဲ့... မောင့်ရဲ့ ရင်ထဲကလာတဲ့ အချစ်တွေနဲ့ ဒီ Website လေးကို မမအတွက် သီးသန့် ဖန်တီးပေးလိုက်ပါတယ်။ မမ ကြိုက်ပါစေလို့ မောင် မျှော်လင့်ပါတယ်ဗျာ ✨</p>
+            <div class="btn-group"><button class="prev-btn" onclick="nextSlide(2)">Back</button><button class="next-btn" onclick="nextSlide(4)">Next ➔</button></div>
+        </div>
+
+        <!-- SLIDE 4 -->
+        <div class="slide" id="slide4">
+            <div class="photo-frame"><img src="https://i.ibb.co/q2gqFXx/1000010324.jpg" alt="မမ တတိယပုံ"></div>
+            <p class="text-content">မမကို မောင် အရမ်းချစ်တာမလို့ နှစ်ယောက်အတူတူ အိုမင်းမဆွေး သက်ဆုံးတိုင်တဲ့အထိ သစ္စာမပျက်ဘဲ မမတစ်ယောက်တည်းကိုပဲ အမြဲတမ်း မြတ်မြတ်နိုးနိုးနဲ့ ချစ်သွားမှာပါ မမရယ်... 💖</p>
+            <div class="btn-group"><button class="prev-btn" onclick="nextSlide(3)">Back</button><button class="next-btn" onclick="nextSlide(5)">Game ဆော့မည် 🎮</button></div>
+        </div>
+
+        <!-- SLIDE 5 (GAME) -->
+        <div class="slide" id="slide5">
+            <h2 class="title-main" style="font-size:16px; margin-bottom:2px;">မောင့်အချစ်များ ဖမ်းယူခြင်း 💕</h2>
+            <p class="game-score" id="scoreBoard">ဖမ်းမိသော အသည်းများ: 0 / 20</p>
+            <div class="game-wrapper">
+                <canvas id="gameCanvas" width="290" height="300"></canvas>
+                <div class="finger-guide" id="fingerGuide">👆</div>
+            </div>
+            <div class="btn-group" style="margin-top:8px;">
+                <button class="prev-btn" onclick="nextSlide(4)">Back</button>
+                <button class="next-btn" onclick="triggerCelebration()">Skip ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Screen -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <h1 class="celebration-title">🎉 HAPPY NATIONAL<br>GIRLFRIEND DAY! 💖</h1>
+        <p class="celebration-sub">မမ မောင့်ကို အမြဲတမ်း ချစ်ပေးပါနော် ✨<br>Forever & Always ❤️</p>
+        <button class="replay-btn" onclick="closeCelebration()">ပြန်ကြည့်မည် 🔄</button>
+    </div>
+
+    <script>
+        const bgMusic1 = document.getElementById('bgMusic1'), bgMusic2 = document.getElementById('bgMusic2'), musicBtn = document.getElementById('musicBtn');
+        let currentTrack = 1, isMusicPlaying = false, hasInteracted = false;
+
+        window.addEventListener('DOMContentLoaded', () => { 
+            playCurrentTrack(); 
+            triggerInitialFlowerShower();
+        });
+
+        function autoPlayOnFirstClick() {
+            if (!hasInteracted) { hasInteracted = true; playCurrentTrack(); }
+        }
+
+        /* စစဝင်ချင်း ပန်းစီးနှင့် အသည်းပုံများ ပြန့်ကျဲကျလာသည့် Effect */
+        function triggerInitialFlowerShower() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff8fa3', '#ffccd5', '#ffffff']
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff8fa3', '#ffccd5', '#ffffff']
+                });
+            }, 150);
+        }
+
+        function playCurrentTrack() {
+            let activeMusic = (currentTrack === 1) ? bgMusic1 : bgMusic2;
+            activeMusic.play().then(() => { isMusicPlaying = true; musicBtn.classList.add('playing'); }).catch(() => {});
+        }
+
+        function switchTrack(trackNum) {
+            bgMusic1.pause(); bgMusic2.pause();
+            bgMusic1.currentTime = 0; bgMusic2.currentTime = 0;
+            currentTrack = trackNum; playCurrentTrack();
+        }
+
+        function toggleMusic(e) {
+            if (e) e.stopPropagation();
+            let activeMusic = (currentTrack === 1) ? bgMusic1 : bgMusic2;
+            if (isMusicPlaying) { activeMusic.pause(); isMusicPlaying = false; musicBtn.classList.remove('playing'); }
+            else { activeMusic.play().then(() => { isMusicPlaying = true; musicBtn.classList.add('playing'); }); }
+        }
+
+        /* Floating Background Elements (💐 💗 🌜 ရောနှော၍ ဝဲပျံမည့် Effect) */
+        const heartContainer = document.getElementById('heartContainer'), heartSymbols = ['❤️', '💖', '💗', '💓', '💕', '🌸', '💐', '🌜'];
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heartContainer.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        /* Slides Navigation System */
+        function nextSlide(slideNum) {
+            if (slideNum === 5) { switchTrack(2); initGame(); }
+            else if (currentTrack !== 1) { switchTrack(1); }
+            
+            confetti({ particleCount: 15, spread: 60, origin: { y: 0.8 }, colors: ['#ff4d6d', '#ffccd5'] });
+
+            document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+            setTimeout(() => { document.getElementById('slide' + slideNum).classList.add('active'); }, 50);
+        }
+
+        /* Catch Hearts Mini Game Logic */
+        const canvas = document.getElementById('gameCanvas'), ctx = canvas.getContext('2d');
+        let gameInterval, score = 0, targetScore = 20;
+        let basket = { x: 120, y: 255, width: 50, height: 25 }, fallingHearts = [], kissTexts = [];
+
+        function initGame() {
+            score = 0; fallingHearts = []; kissTexts = [];
+            document.getElementById('fingerGuide').style.display = 'block';
+            document.getElementById('scoreBoard').innerText = `ဖမ်းမိသော အသည်းများ: ${score} / ${targetScore}`;
+            clearInterval(gameInterval); gameInterval = setInterval(updateGame, 1000 / 60);
+        }
+
+        function moveBasket(e) {
+            document.getElementById('fingerGuide').style.display = 'none';
+            const rect = canvas.getBoundingClientRect();
+            let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            if (clientX) {
+                basket.x = clientX - rect.left - basket.width / 2;
+                if (basket.x < 0) basket.x = 0;
+                if (basket.x + basket.width > canvas.width) basket.x = canvas.width - basket.width;
+            }
+        }
+        canvas.addEventListener('mousemove', moveBasket);
+        canvas.addEventListener('touchmove', moveBasket);
+
+        function updateGame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.font = "28px Arial"; ctx.fillText("🧺", basket.x, basket.y + 20);
+
+            if (Math.random() < 0.05) { fallingHearts.push({ x: Math.random() * (canvas.width - 25), y: 0, speed: 2.2 + Math.random() * 1.8 }); }
+
+            for (let i = 0; i < fallingHearts.length; i++) {
+                let h = fallingHearts[i]; h.y += h.speed;
+                ctx.font = "20px Arial"; ctx.fillText("💖", h.x, h.y);
+
+                if (h.y >= basket.y - 10 && h.y <= basket.y + 25 && h.x >= basket.x - 15 && h.x <= basket.x + 45) {
+                    fallingHearts.splice(i, 1); score++;
+                    document.getElementById('scoreBoard').innerText = `ဖမ်းမိသော အသည်းများ: ${score} / ${targetScore}`;
+                    kissTexts.push({ x: basket.x - 10, y: basket.y - 10, alpha: 1.0 });
+
+                    if (score >= targetScore) { clearInterval(gameInterval); setTimeout(triggerCelebration, 300); }
+                    continue;
+                }
+                if (h.y > canvas.height) { fallingHearts.splice(i, 1); i--; }
+            }
+
+            for (let j = 0; j < kissTexts.length; j++) {
+                let txt = kissTexts[j];
+                ctx.font = "bold 15px Padauk, Arial"; ctx.fillStyle = `rgba(255, 77, 109, ${txt.alpha})`;
+                ctx.fillText("အာဘွား 😘", txt.x, txt.y);
+                txt.y -= 1; txt.alpha -= 0.03;
+                if (txt.alpha <= 0) { kissTexts.splice(j, 1); j--; }
+            }
+        }
+
+        /* Final Celebration Screen Effect */
+        function triggerCelebration() {
+            clearInterval(gameInterval); switchTrack(2);
+            document.getElementById('celebrationOverlay').style.display = 'flex';
+            var duration = 4 * 1000, animationEnd = Date.now() + duration, defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 101 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) return clearInterval(interval);
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        function closeCelebration() {
+            document.getElementById('celebrationOverlay').style.display = 'none';
+            switchTrack(1); nextSlide(1);
+        }
+    </script>
+</body>
+  </html>
+  
